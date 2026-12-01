@@ -61,3 +61,10 @@ accept any `[i8; 10]`. Consequences, all covered by tests:
 
 Closing the remaining path would mean removing the `pub` field or
 making `new` fallible — both breaking (R2) and currently non-goals.
+
+### 18.6 OHTF compatibility and existing behaviour
+
+- **Strict parsing:** `FromStr` and string serde retain the two original formats (§5), even though the opt-in normaliser accepts surrounding whitespace and consistent hyphens. Discuss paste handling separately. Historical NHS Common User Interface guidance NUM-0003 covers copying; NUM-0014 and NUM-0016–0018 cover sanitising entry and the resulting field value, not a general-purpose Rust parser. See the [NHS CUI archive](https://webarchive.nationalarchives.gov.uk/ukgwa/20160921140920/http://systems.digital.nhs.uk/data/cui), the [NHS service manual](https://service-manual.nhs.uk/design-system/patterns/ask-for-nhs-numbers), and [the Python non-breaking-space discussion](https://github.com/ohtf/nhs-number-py/issues/43). Non-breaking spaces between groups are not part of this change.
+- **Test ranges:** retain the existing `999` testable range and sampling behaviour. The new region table describes OHTF's broader `9` synthetic band, not a policy change for test data in this crate.
+- **Issuable ranges:** keep `is_issuable_range` as defined in §7.5. In particular, its interval immediately above the CHI band overlaps an OHTF unallocated band and the start of the Northern Ireland band. Resolve any allocation-policy differences separately against the relevant sources.
+- **Cross-project fixtures:** keep the upstream test-data rules in `AGENTS/safety.md`. The complete OHTF fixture is run externally, without adding identifiers from outside the approved ranges or public examples to this crate's tests.

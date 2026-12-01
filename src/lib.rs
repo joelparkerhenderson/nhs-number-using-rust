@@ -137,6 +137,7 @@ use serde::{Deserialize, Serialize};
 use std::fmt;
 
 pub mod from_str;
+pub mod ohtf;
 pub mod parse_error;
 pub mod serde_string;
 pub mod testable;

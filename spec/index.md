@@ -49,7 +49,8 @@ The discipline:
 | 17 | Open tasks (backlog) | [17-open-tasks.md](17-open-tasks.md) |
 | 18 | Open questions and known divergences | [18-open-questions-and-divergences.md](18-open-questions-and-divergences.md) |
 | 19 | Glossary | [19-glossary.md](19-glossary.md) |
+| 20 | OHTF compatibility API | [20-ohtf-compatibility.md](20-ohtf-compatibility.md) |
 
 Section numbers are stable: prose, code comments, tests, and commit
-messages cite `§N.x`, and the behavioural rule index (R1–R23) lives in
+messages cite `§N.x`, and the behavioural rule index (R1–R26) lives in
 [02-domain-model.md](02-domain-model.md) §2.3.

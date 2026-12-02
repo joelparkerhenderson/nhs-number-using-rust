@@ -2,6 +2,8 @@
 
 # 10. Patient-safety framing
 
+The opt-in OHTF API (§20) checks format, check digits and ranges. A CHI date check confirms only that the encoded date exists on the calendar. Neither validation nor classification verifies a patient's identity or proves issuance. Do not treat the OHTF synthetic classification as a replacement for the crate's test-data policy.
+
 This spec is a behavioural contract for a Rust library. It is not a clinical
 guarantee. In particular:
 

@@ -17,6 +17,7 @@ For runnable programs demonstrating each API, see
 | `nhs_number::validate_check_digit`               | fn         |
 | `nhs_number::testable_random_sample`             | fn (re-ex) |
 | `nhs_number::parse_error::ParseError`            | struct     |
+| `nhs_number::ohtf`                              | module     |
 | `nhs_number::testable::TESTABLE_MIN`             | static     |
 | `nhs_number::testable::TESTABLE_MAX`             | static     |
 | `nhs_number::testable::TESTABLE_RANGE_INCLUSIVE` | static     |
@@ -100,6 +101,10 @@ pub fn testable_random_sample() -> NHSNumber;
 
 See [ranges](../ranges/index.md) for the broader set of issuable and
 reserved ranges.
+
+## `ohtf` module
+
+Use [`nhs_number::ohtf`](https://docs.rs/nhs-number/latest/nhs_number/ohtf/) for the opt-in OHTF rules. It adds normalisation, regional classification and validation, and Scottish CHI date and Modulus 10 checks. See the [compatibility specification](../../spec/20-ohtf-compatibility.md) for the full rules. The original parser, checksum functions and testable range are unchanged.
 
 ## Stability
 

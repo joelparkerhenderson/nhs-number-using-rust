@@ -2,6 +2,8 @@
 
 # 13. Testing strategy
 
+The opt-in OHTF API (§20, R24–R26) has unit tests in `src/ohtf.rs` for input shape, checksums, calendar dates and range classification. It also has a matching set of rustdoc examples. The full OHTF fixture is run separately from this crate's tests because it contains examples outside the crate's fixture policy (§18.6).
+
 The spec is enforced through three layers:
 
 1. **Unit tests** in `#[cfg(test)] mod tests` blocks alongside each module.

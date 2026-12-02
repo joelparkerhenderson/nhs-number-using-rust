@@ -69,3 +69,19 @@ The type intentionally carries no detail; callers who need richer error
 reporting wrap or map it at the parse site (see §12 for the recommended
 pattern). The `Error` impl means it also flows through `?` into
 `Box<dyn Error>` / `anyhow`-style stacks unmapped.
+
+### 4.6 The `ohtf` module
+
+| Item | Purpose |
+| --- | --- |
+| `normalize(&str) -> Option<String>` | Return ten ASCII digits, without validating the check digit. |
+| `normalize_integer(i64) -> Option<String>` | Return ten digits with leading zeroes as needed. |
+| `calculate_checksum(&str) -> Option<u8>` | Compute Modulus 11 for exactly nine digits; `10` means no digit fits. |
+| `calculate_checksum_mod10(&str) -> Option<u8>` | Compute the CHI Modulus 10 check digit for exactly nine digits. |
+| `region_of(&str) -> Option<Region>` | Classify by range, without checking the date or checksum. |
+| `is_valid(&str, ValidationOptions) -> bool` | Validate a string, with an optional region constraint and CHI Modulus 10 switch. |
+| `is_valid_integer(i64, ValidationOptions) -> bool` | Validate an integer after zero-padding it. |
+| `Region`, `NumberRange`, `NumberRange::bounds()` | Named OHTF regions and inclusive boundaries. |
+| `ValidationOptions { for_region, check_mod10 }` | Defaults to no region constraint and accepts Modulus 10 where applicable. |
+
+These items are not re-exported at the crate root. The existing API is unchanged.

@@ -50,6 +50,9 @@ in the section linked on the right.
 | R21  | `ParseError` implements `Display` (fixed message, no input echo) and `std::error::Error`. | §4.5, §12 |
 | R22  | `serde_string::NHSNumberString` serialises as the canonical string form and deserialises via `FromStr` (both accepted shapes). | §11.2 |
 | R23  | `is_issuable_range` returns `true` iff the first nine digits lie in an issued range net of reservations (§7.5); the tenth digit is ignored; out-of-domain digits return `false`. | §7.5 |
+| R24  | OHTF normalisation is opt-in and does not alter `FromStr` or serde. | §20.1 |
+| R25  | OHTF region classification uses inclusive numeric ranges independently of checksum validity. | §20.2 |
+| R26  | OHTF validation checks the CHI calendar date and accepts Modulus 10 only for CHI, by default. | §20.3 |
 
 Adding, tightening, or removing a rule is a versioning decision (§14);
 record the new rule with the next available ID and never reuse a retired
